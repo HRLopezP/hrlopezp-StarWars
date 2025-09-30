@@ -1,0 +1,23 @@
+i{
+    cursor: pointer;
+}
+
+.fa-heart {
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.favorito-inactivo {
+    color: white; 
+    transform: scale(1); 
+}
+
+.favorito-activo {
+    color: rgb(208, 202, 33); 
+    transform: scale(1.2); 
+    filter: drop-shadow(0 0 5px rgb(132, 131, 131));
+}
+
+.fa-heart:hover {
+    opacity: 0.8;
+}

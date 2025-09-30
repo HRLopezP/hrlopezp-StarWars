@@ -1,5 +1,3 @@
-// Import necessary components and functions from react-router-dom.
-
 import {
     createBrowserRouter,
     createRoutesFromElements,
@@ -7,30 +5,25 @@ import {
 } from "react-router-dom";
 import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
-import { Single } from "./pages/Single";
-import { Demo } from "./pages/Demo";
-import { DetallesPersonajes } from "./pages/DetallesPersonajes";
-import { DetallesPanetas } from "./pages/DetallesPlanetas";
+import { DetallesPersonajes } from "./pages/DetallePersonajes";
+import { DetallesPanetas } from "./pages/DetallePlanetas";
 import { DetallesVehiculos } from "./pages/DetallesVehiculos";
+import { Mejoras } from "./components/Mejoras";
+import { DetallesStarships } from "./pages/DatallesStarships";
+import { DetallesSpecies } from "./pages/DetallesSpecies";
+
 
 
 export const router = createBrowserRouter(
     createRoutesFromElements(
-    // CreateRoutesFromElements function allows you to build route elements declaratively.
-    // Create your routes here, if you want to keep the Navbar and Footer in all views, add your new routes inside the containing Route.
-    // Root, on the contrary, create a sister Route, if you have doubts, try it!
-    // Note: keep in mind that errorElement will be the default page when you don't get a route, customize that page to make your project more attractive.
-    // Note: The child paths of the Layout element replace the Outlet component with the elements contained in the "element" attribute of these child paths.
-
-      // Root Route: All navigation will start from here.
       <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
-
-        {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
         <Route path= "/" element={<Home />} />
-        <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
         <Route path="/personajes/:theid" element={<DetallesPersonajes />} />
         <Route path="/planetas/:idPlanet" element={<DetallesPanetas />} />
         <Route path="/vehiculos/:idvehiculo" element={<DetallesVehiculos />} />
+        <Route path="/especies/:idSpecie" element={<DetallesSpecies/>} />
+        <Route path="/naves-espaciales/:idShip" element={<DetallesStarships/>} />
+        <Route path= "/mejoras" element={<Mejoras />} />
       </Route>
     )
 );

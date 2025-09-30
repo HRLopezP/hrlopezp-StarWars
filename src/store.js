@@ -1,40 +1,57 @@
 export const initialStore = () => {
   return {
-    message: null,
-    personajes_Star: [],
-    planetas_Star: [],
-    vehiculos_Star: [],
+    personajes_Star: JSON.parse(localStorage.getItem("people")) || [],
+    planetas_Star: JSON.parse(localStorage.getItem("planets")) || [],
+    vehiculos_Star: JSON.parse(localStorage.getItem("vehicles")) || [],
+    starships_Star: JSON.parse(localStorage.getItem("starships")) || [],
+    species_Star: JSON.parse(localStorage.getItem("species")) || [],
+    favoritos: JSON.parse(localStorage.getItem("favoritos")) || [],
   }
 }
 
 export default function storeReducer(store, action = {}) {
   switch (action.type) {
-    case 'add_task':
-
-      const { id, color } = action.payload
-
-      return {
-        ...store,
-        todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
-      };
-
-    case "GET_PERSONAJES":
+    case "SET_PERSONAJES":
       return {
         ...store,
         personajes_Star: action.payload
       }
 
-    case "GET_PLANETAS":
+    case "SET_PLANETAS":
       return {
         ...store,
         planetas_Star: action.payload
       }
 
-      case "GET_VEHICULOS":
-        return {
-          ...store,
-          vehiculos_Star: action.payload
-        }
+    case "SET_VEHICULOS":
+      return {
+        ...store,
+        vehiculos_Star: action.payload
+      }
+
+      case "SET_SPECIES":
+      return {
+        ...store,
+        species_Star: action.payload
+      }
+
+    case "SET_STARSHIPS":
+      return {
+        ...store,
+        starships_Star: action.payload
+      }
+
+    case "SET_FAVORITOS":
+      return {
+        ...store,
+        favoritos: [...store.favoritos, action.payload]
+      }
+
+    case "DELETE_FAVORITO":
+      return {
+        ...store,
+        favoritos: store.favoritos.filter((item) => item._id !== action.payload)
+      }
     default:
       throw Error('Unknown action.');
   }
